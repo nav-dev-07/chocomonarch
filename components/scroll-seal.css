@@ -1,0 +1,31 @@
+/* The scroll bar, for a mouse. Touch screens keep their own, which hides itself. */
+.roll { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  html { scrollbar-width: none; }
+  html::-webkit-scrollbar { display: none; }
+  .roll:not([data-idle]) { display: block; }
+  .list-open { right: 2.75rem; }
+}
+.roll { --seal: 34px; --mid: 1.25rem; --y: 0px; --at: 0; position: fixed; z-index: 25; top: var(--nav, 4rem); right: 0; bottom: 0; width: 2.5rem; cursor: grab; touch-action: none; user-select: none; }
+.roll[data-held] { cursor: grabbing; }
+/* With the navbar away it has the whole side of the window */
+.roll { transition: top .2s cubic-bezier(.2,0,0,1); }
+html[data-nav="away"] .roll { top: .5rem; }
+.roll > span { position: absolute; }
+.roll-track, .roll-left { right: calc(var(--mid) - .15625rem); bottom: calc(var(--seal) / 2); width: .3125rem; border-radius: .3125rem; }
+/* The empty groove: a dark rim, a pale inside and a shadow at its lip, so it shows on any colour */
+.roll-track { top: calc(var(--seal) / 2); background: #fff3dc6b; box-shadow: 0 0 0 1px #2b0f08a6, 0 0 0 2px #fbe9cb59, inset 1px 1px 2px #2b0f0880; }
+/* The chocolate still to go */
+.roll-left { top: calc(var(--seal) / 2 + var(--y)); background: linear-gradient(90deg, #a35a38, #6b3019 42%, #3f1a0d); box-shadow: 0 0 0 1px #2b0f08; }
+.roll button { --gone: clamp(0, (var(--at) - var(--s) + .003) * 999, 1); position: absolute; top: calc(var(--seal) / 2 + var(--s) * (100% - var(--seal))); right: var(--mid); width: .75rem; height: .75rem; margin: -.375rem -.375rem 0 0; border-radius: 50%; cursor: pointer; background: #fff3dc; box-shadow: 0 0 0 1.5px #2b0f08, inset 1px 1px 2px #2b0f088c, 0 1px 3px #0006; transition: transform .3s cubic-bezier(.3,1.8,.5,1); }
+/* A bead of chocolate sits in each one until the seal has been past */
+.roll button::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #d99a75, #8b4526 38%, #4a1f10); transform: scale(calc(1 - var(--gone))); transition: transform .35s cubic-bezier(.3,1.4,.5,1); }
+/* A bigger area to press than the bead you see */
+.roll button::after { content: ""; position: absolute; inset: -.45rem -.8rem; }
+.roll button:hover { transform: scale(1.4); }
+.roll button span { position: absolute; right: calc(100% + .75rem); top: 50%; padding: .3rem .8rem; border-radius: 1rem; background: #2b0f08; color: #fff3df; box-shadow: 0 0 0 1.5px #fbe9cb4d; font-weight: 700; font-size: .875rem; white-space: nowrap; opacity: 0; transform: translate(.5rem, -50%) scale(.715); transform-origin: 100% 50%; pointer-events: none; transition: opacity .2s, transform .3s; }
+.roll button:hover span { opacity: 1; transform: translate(0, -50%) scale(.715); }
+/* Turns as far as a wheel this size would over the same distance */
+.roll-seal { right: calc(var(--mid) - var(--seal) / 2); top: 0; width: var(--seal); height: var(--seal); display: grid; place-items: center; background: url(/nav/seal.webp) center / contain no-repeat; transform: translateY(var(--y)) rotate(calc(var(--y) / 17px * 1rad)); filter: drop-shadow(0 2px 3px #1f0c0680); }
+.roll-seal .crown { width: 1.2rem; color: #f0b996; transition: none; }
+@media (prefers-reduced-motion: reduce) { .roll *, .roll *::before { transition: none !important; } .roll-seal { transform: translateY(var(--y)); } }

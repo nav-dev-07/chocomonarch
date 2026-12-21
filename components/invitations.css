@@ -1,0 +1,93 @@
+/* "Come hungry": an invitation to each branch, in an envelope of chocolate. */
+.visit .stage { display: grid; grid-template: minmax(0,1fr) / auto minmax(0,1fr); align-items: center; gap: clamp(1rem, 3vw, 4rem); --pad: clamp(.6rem, 3vh, 2.25rem); }
+.visit-title { display: grid; justify-items: center; gap: clamp(.75rem, 3.2vh, 2rem); }
+.visit-title .crown { width: clamp(4.5rem, min(13vw, 24vh), 13rem); height: auto; }
+.screen.visit h2.display { width: min-content; font-size: clamp(2.5rem, min(8vw, 15vh), 9rem); line-height: .98; }
+.visit-title .button { width: 100%; min-height: clamp(3rem, 10.5vh, 5.25rem); font-size: clamp(1.125rem, min(2vw, 3.7vh), 2rem); }
+
+/* Each invitation is sized to the space, and everything on it is sized in em */
+.invites { position: relative; display: flex; justify-content: center; align-items: center; width: 100%; height: 100%; min-height: 0; container-type: size; }
+.invite { --w: min(50cqw, 70cqh); --h: min(97cqh, 69.5cqw); position: relative; flex: none; width: var(--w); height: var(--h); font-size: calc(var(--w) / 24.2); rotate: -4deg; transition: rotate .6s cubic-bezier(.3,1.5,.5,1); }
+.invite + .invite { rotate: 3.5deg; margin-left: calc(var(--w) * -.035); translate: 0 2%; }
+
+/* The pocket is a photographic cut-out; its V opens 46% of the way down */
+.envelope-back, .envelope-front { position: absolute; inset: auto 0 0; pointer-events: none; }
+.envelope-front { height: calc(var(--w) * .563); background: url("/visit/envelope.webp") 0 0 / 100% 100% no-repeat; filter: drop-shadow(0 -.15em .4em #1a070380); }
+.envelope-back { height: calc(var(--w) * .68); border-radius: 1.8em 1.8em .5em .5em; background: linear-gradient(#1a0703b3, #1a070366), url("/visit/leather.webp") 0 0 / 60% auto; box-shadow: 0 1.5em 1.9em -.8em #2b0f08a6, inset 0 .08em 0 #a3664c80; }
+
+/* The card is cut off at the foot of the envelope, so it can hide inside before it slides out */
+.invite-slot { position: absolute; inset: 0; clip-path: inset(-60% -20% 1.2% -20%); pointer-events: none; }
+.card { position: absolute; inset: 11% 4.2% 4%; pointer-events: auto; transition: transform .6s cubic-bezier(.3,1.5,.5,1); }
+/* Thick stock: a lit top edge, a visible side, then its shadow */
+.paper { position: absolute; inset: 0; filter: drop-shadow(0 -.07em 0 #fffaf0) drop-shadow(0 .16em .02em #cfa873) drop-shadow(.1em .5em .6em #3a100680); }
+.paper::before { --r: 1.12em; content: ""; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .28 0 0 0 0 .1 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(165deg, #fff1d8, #f8e1bb 75%); mask: linear-gradient(#000 0 0) center / calc(100% - 2 * var(--r)) calc(100% - 2 * var(--r)) no-repeat, radial-gradient(farthest-side, #000 96%, #0000) 0 0 / calc(2 * var(--r)) calc(2 * var(--r)) round; }
+.words { position: relative; display: grid; justify-items: center; align-content: start; gap: .34em; height: 100%; padding: 4.35em 1.5em 0; color: #2b0f08; text-align: center; line-height: 1.3; }
+.words h3 { font-size: 3.3em; line-height: 1; margin-bottom: .04em; }
+.words .place { font-size: 1.42em; font-weight: 800; line-height: 1.15; }
+.words address { font-style: normal; text-wrap: balance; }
+.words small { display: block; font-size: .86em; color: #7a4a30; }
+.words .phone { font-size: 1.32em; font-weight: 800; text-decoration: underline .1em transparent; text-underline-offset: .2em; transition: text-decoration-color .2s; }
+.words .phone:hover { text-decoration-color: currentColor; }
+.visit .words .button { --c: .8em; margin-top: .25em; min-height: 2.35em; padding: .2em 1.3em; font-size: 1.15em; }
+.visit .words :focus-visible { outline-color: #2b0f08; }
+
+/* ---------- Seal and crumbs ---------- */
+.wax { position: absolute; left: 50%; top: 0; width: 8.3em; aspect-ratio: 408 / 420; margin: -4.1em 0 0 -4.15em; filter: drop-shadow(.1em .45em .4em #2b0f0880); transition: transform .5s cubic-bezier(.3,1.8,.5,1); }
+.crumbs { position: absolute; bottom: 1%; width: clamp(2.75rem, 5vw, 6.5rem); height: auto; pointer-events: none; filter: drop-shadow(.1rem .35rem .3rem #7a1f2f80); }
+.crumbs.left { left: calc(50% - min(50cqw, 70cqh) - clamp(2.25rem, 4.6vw, 6rem)); }
+.crumbs.right { right: calc(50% - min(50cqw, 70cqh) - clamp(2.25rem, 4.6vw, 6rem)); bottom: 9%; }
+
+@media (hover: hover) {
+  .invite:hover { rotate: 0deg; z-index: 1; }
+  .invite:hover .card { transform: translateY(-3.5%); }
+  .invite:hover .wax { transform: rotate(-8deg) scale(1.05); }
+}
+
+/* The cards rise out of the envelopes, then the seals are pressed on */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .invites { view-timeline: --invites; }
+    .card { animation: rise linear backwards; animation-timeline: --invites; animation-range: entry 45% entry 84%; }
+    .wax { animation: press linear backwards; animation-timeline: --invites; animation-range: entry 80% entry 97%; }
+    .invite + .invite .card { animation-range: entry 52% entry 91%; }
+    .invite + .invite .wax { animation-range: entry 87% exit 3%; }
+  }
+}
+@keyframes rise { from { transform: translateY(66%); } 85% { transform: translateY(-2.5%); } }
+@keyframes press { from { opacity: 0; transform: scale(2) rotate(-35deg); } 40% { opacity: 1; } 75% { transform: scale(.9); } }
+
+/* Upright phones and tablets: one long envelope above the other */
+@media (max-width: 860px) and (orientation: portrait) {
+  .visit .stage { grid-template: auto minmax(0,1fr) / minmax(0,1fr); gap: clamp(.4rem, 1.4vh, 1.25rem); }
+  .visit-title { grid-template-columns: 1fr auto; justify-items: start; align-items: center; }
+  .visit-title .crown { display: none; }
+  .screen.visit h2.display { width: auto; font-size: clamp(1.4rem, 6.6vw, 4.5rem); white-space: nowrap; }
+  .visit-title .button { min-height: 2.75rem; font-size: .9375rem; padding-inline: 1rem; }
+  .invites { flex-direction: column; justify-content: space-between; }
+  .invite { --w: min(97cqw, 76cqh); --h: 50cqh; font-size: min(calc(var(--h) / 24), calc(var(--w) / 22)); rotate: -1.6deg; }
+  .invite + .invite { rotate: 1.4deg; margin: 0; translate: none; }
+  .envelope-front { height: 36%; background-image: url("/visit/envelope-wide.webp"); }
+  .envelope-back { height: 44%; }
+  .card { inset: 7% 4.5% 4%; }
+  .words { padding: 1.9em 1.5em 0; gap: .28em; }
+  .words h3 { font-size: 2.6em; }
+  .visit .words .button { margin-top: .1em; min-height: 2.3em; }
+  .wax { left: 0; width: 6em; margin: -1.5em 0 0 -1em; }
+  .crumbs { display: none; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .visit-title .crown { display: none; }
+  .invite { --w: min(49cqw, 100cqh); --h: 98cqh; font-size: calc(var(--h) / 24); }
+  .envelope-front { height: 34%; background-image: url("/visit/envelope-wide.webp"); }
+  .envelope-back { height: 42%; }
+  .card { inset: 6% 4% 4%; }
+  .words { padding: 1.6em 1.3em 0; gap: .15em; }
+  .words h3 { font-size: 2.3em; }
+  .visit .words .button { margin-top: .1em; min-height: 2.3em; }
+  .wax { left: 0; width: 5.6em; margin: -1.4em 0 0 -1em; }
+  .crumbs { display: none; }
+}
+
+/* On the home page the footer follows this section, so its drips are this colour */
+/* Next keeps the page you came from in the document, hidden; it must not decide the colour */
+#main:has(> .visit:not([style*="display"])) + .foot .drips { fill: var(--field); }

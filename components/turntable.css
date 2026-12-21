@@ -1,0 +1,28 @@
+/* A platter that turns, seen from a little above. --u is 1% of its width. */
+.tt-side { display: grid; justify-items: center; gap: clamp(.75rem, 2.4vh, 1.75rem); height: 100%; min-height: 0; grid-template-rows: minmax(0, 1fr) auto; container-type: size; }
+.tt { --u: min(1cqw, 1.17cqh); --rx: calc(var(--u) * 33); --ry: calc(var(--u) * 12); position: relative; align-self: center; width: calc(var(--u) * 100); height: calc(var(--u) * 70); cursor: grab; touch-action: pan-y; user-select: none; }
+.tt[data-held] { cursor: grabbing; }
+/* A chocolate platter with a lit rim, on a short foot */
+.tt-top, .tt-foot { position: absolute; left: 50%; border-radius: 50%; }
+.tt-top { top: calc(var(--u) * 29); width: calc(var(--u) * 94); height: calc(var(--u) * 37); margin-left: calc(var(--u) * -47); background: radial-gradient(closest-side, #6b3019 0 58%, #58260f 60% 80%, #7d3d22 82% 90%, #9a5230 95%, #5a2812 100%); box-shadow: 0 calc(var(--u) * 1.9) 0 #3a170b, 0 calc(var(--u) * 2.3) 0 #241009, 0 calc(var(--u) * 5) calc(var(--u) * 3.6) #2b0f0880; }
+.tt-foot { top: calc(var(--u) * 58); width: calc(var(--u) * 30); height: calc(var(--u) * 11); margin-left: calc(var(--u) * -15); background: linear-gradient(#241009, #4a1f10); }
+.tt-dish { position: absolute; left: 50%; top: calc(var(--u) * 53); width: calc(var(--u) * 40); height: calc(var(--u) * 36); transform-origin: 50% 100%; will-change: transform; }
+.tt-dish .photo { height: 100%; pointer-events: none; }
+.tt-dish .photo img { object-position: bottom; }
+.tt-label { display: flex; align-items: center; justify-content: center; gap: clamp(.6rem, 1.4vw, 1.25rem); min-height: 3.5rem; }
+/* Clear of the list button, once there is one */
+body:has(.list-open) .tt-label { margin-bottom: 3.5rem; }
+.tt-label > div { display: grid; justify-items: center; min-width: min(17rem, 40cqw); text-align: center; }
+.tt-label strong { font-weight: 400; font-size: clamp(1.25rem, 2.2vw, 2rem); text-wrap: nowrap; }
+.tt-arrow { width: 3rem; height: 3rem; border-radius: 50%; box-shadow: inset 0 0 0 2px currentColor; font: 400 1.75rem/1 var(--font-display), Georgia, serif; cursor: pointer; transition: background .2s, color .2s; }
+.tt-arrow:hover { background: var(--on-band); color: var(--band); }
+/* On the white chocolate theme the ground is brown, so the platter is white chocolate */
+:root[data-choc="white"] .tt-top { background: radial-gradient(closest-side, #f6e3bd 0 58%, #e6cd9d 60% 80%, #fbecc9 82% 90%, #fff6e0 95%, #e3c894 100%); box-shadow: 0 calc(var(--u) * 1.9) 0 #c9a66d, 0 calc(var(--u) * 2.3) 0 #a9854f, 0 calc(var(--u) * 5) calc(var(--u) * 3.6) #1f0c0699; }
+:root[data-choc="white"] .tt-foot { background: linear-gradient(#a9854f, #d6b67f); }
+@media (max-width: 860px) {
+  .tt-side { width: 100%; }
+  .tt-label { gap: .5rem; width: 100%; }
+  .tt-label > div { flex: 1; min-width: 0; }
+  .tt-label strong { font-size: 1.125rem; line-height: 1.1; text-wrap: balance; }
+  .tt-arrow { flex: none; width: 2.75rem; height: 2.75rem; }
+}

@@ -1,0 +1,25 @@
+/*
+ * The site's cursor: a strawberry whose tip does the pointing. Links dip it in chocolate, pressing coats it, and it
+ * goes in head first over anything you can stir or drag. These are real browser cursors, so they never lag, and touch
+ * screens ignore them. Each value is the picture (standard and sharp), the point that clicks, and the plain fallback.
+ *
+ * #_ matches nothing. It only lifts these rules above the plain "cursor: pointer" and "grab" set beside each component.
+ */
+@media (hover: hover) and (pointer: fine) {
+  :root {
+    --cur-normal: image-set("/cursors/strawberry-normal.png" 1x, "/cursors/strawberry-normal@2x.png" 2x) 5 4, auto;
+    --cur-link: image-set("/cursors/strawberry-link.png" 1x, "/cursors/strawberry-link@2x.png" 2x) 5 4, pointer;
+    --cur-press: image-set("/cursors/strawberry-press.png" 1x, "/cursors/strawberry-press@2x.png" 2x) 5 4, pointer;
+    --cur-text: image-set("/cursors/strawberry-text.png" 1x, "/cursors/strawberry-text@2x.png" 2x) 8 19, text;
+    --cur-grab: image-set("/cursors/strawberry-grab.png" 1x, "/cursors/strawberry-grab@2x.png" 2x) 13 50, grab;
+    --cur-drag: image-set("/cursors/strawberry-drag.png" 1x, "/cursors/strawberry-drag@2x.png" 2x) 13 50, grabbing;
+  }
+  :is(html, label, output) { cursor: var(--cur-normal); }
+  :is(#_, a, button, select, .drink-list li) { cursor: var(--cur-link); }
+  :is(#_, a, button, select, .drink-list li):active { cursor: var(--cur-press); }
+  :is(#_, input, textarea) { cursor: var(--cur-text); }
+  :is(#_, .hero, .tt, .roll, input[type="range"]) { cursor: var(--cur-grab); }
+  :is(#_, .hero:active, .tt[data-held], .roll[data-held], input[type="range"]:active) { cursor: var(--cur-drag); }
+  /* Fetched up front, so the first link you reach is already dipped */
+  body::before { content: ""; position: absolute; width: 0; height: 0; background-image: image-set("/cursors/strawberry-link.png" 1x, "/cursors/strawberry-link@2x.png" 2x), image-set("/cursors/strawberry-press.png" 1x, "/cursors/strawberry-press@2x.png" 2x), image-set("/cursors/strawberry-grab.png" 1x, "/cursors/strawberry-grab@2x.png" 2x), image-set("/cursors/strawberry-drag.png" 1x, "/cursors/strawberry-drag@2x.png" 2x); }
+}

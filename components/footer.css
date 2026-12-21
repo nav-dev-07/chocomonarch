@@ -1,0 +1,40 @@
+/* The footer: where to go and who to call, with a platter of dishes beside it. One screen, like the sections above. */
+.foot { background: var(--band); color: var(--on-band); overflow-x: clip; }
+.foot :focus-visible { outline-color: currentColor; }
+.foot .stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); align-items: center; gap: clamp(1rem, 2.5vw, 3rem); padding-inline: clamp(1rem, 5vw, 5rem) clamp(1rem, 3.5vw, 4rem); }
+/* Two columns, shared by the branches and the links, so everything lines up under the line above */
+.foot-words { display: grid; justify-items: start; }
+.foot-crown { display: block; line-height: 0; }
+.foot-crown .crown { width: clamp(3rem, 8.5vh, 5rem); height: auto; }
+.foot-crown:hover .crown { transform: rotate(-7deg) translateY(-4px); }
+.foot-line { margin-top: clamp(.75rem, 2.4vh, 1.5rem); font-size: clamp(2rem, min(4.15vw, 8.4vh), 4.75rem); line-height: 1.02; text-wrap: balance; }
+.foot-branches, .foot-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1.5rem, 2.6vw, 3rem); width: 100%; max-width: 26rem; }
+.foot-branches { margin-top: clamp(1.5rem, 5.2vh, 3.25rem); }
+.foot-branches li { display: grid; justify-items: start; gap: .2rem; line-height: 1.4; }
+.foot-branches strong { margin-bottom: .15rem; font-weight: 400; font-size: 1.375rem; }
+.foot-branches span { opacity: .78; }
+.foot-nav { margin-top: clamp(1.1rem, 3.6vh, 2.25rem); padding-top: clamp(.9rem, 2.9vh, 1.75rem); border-top: 1.5px solid color-mix(in srgb, currentColor 18%, transparent); }
+.foot-nav li a { display: inline-block; padding-block: clamp(.2rem, .75vh, .4rem); }
+.foot-nav a, .foot-branches a { font-weight: 500; white-space: nowrap; text-decoration: underline 1.5px transparent; text-underline-offset: .3em; transition: text-decoration-color .2s; }
+.foot-nav a:hover, .foot-branches a:hover { text-decoration-color: currentColor; }
+
+@media (max-width: 860px) {
+  .foot .stage { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: .75rem; padding-inline: 1rem; }
+  .foot-words { justify-items: center; text-align: center; }
+  .foot-crown .crown { width: 2.75rem; }
+  .foot-line { margin-top: .6rem; }
+  .foot-branches, .foot-nav { max-width: 21rem; column-gap: 1rem; }
+  .foot-branches { margin-top: 1.1rem; font-size: .9375rem; }
+  .foot-branches li { justify-items: center; gap: .05rem; }
+  .foot-branches strong { font-size: 1.1875rem; }
+  /* Two rows of three: the site, then everywhere else */
+  .foot-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: .9rem; padding-top: .5rem; }
+  .foot-nav ul { display: contents; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .foot .stage { grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1.4fr); }
+  .foot-crown, .foot-branches span { display: none; }
+  .foot-line { font-size: 1.75rem; }
+  .foot-branches { margin-top: .6rem; }
+  .foot-nav { margin-top: .5rem; padding-top: .3rem; }
+}

@@ -1,0 +1,52 @@
+/* "Ask us about": each offer under a glass dome on a chocolate cake stand. */
+.asks-head > :first-child { flex: 1 1 0; }
+.asks-head > .hero-actions { flex: none; flex-wrap: nowrap; }
+.asks-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem 3rem; }
+.asks-head .lead { margin-top: .6rem; max-width: none; }
+.asks-head h2.display { font-size: clamp(2.25rem, min(5.8vw, 10vh), 5.5rem); }
+.asks-head .hero-actions { margin: 0; }
+
+/* One unit is 1% of the width of a stand, and every piece is placed in it */
+.domes { --w: min(20vw, 31.5svh, 23rem); display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1rem clamp(.75rem, 2vw, 2rem); margin-top: calc(var(--w) * .2); }
+.domes li { display: grid; justify-items: center; align-content: start; text-align: center; }
+.served-dome { --u: calc(var(--w) / 100); position: relative; width: var(--w); height: calc(var(--u) * 147); }
+.served-dome::after { content: ""; position: absolute; z-index: -1; inset: auto 4% -3%; height: 11%; border-radius: 50%; background: radial-gradient(closest-side, #2b0f0859, #2b0f0800); }
+.domes { isolation: isolate; }
+.served-dome > * { position: absolute; }
+.dome-stand { left: 0; bottom: 0; width: 100%; height: auto; }
+.dome-thing { left: 50%; bottom: calc(var(--u) * 37.5); width: calc(var(--u) * 56); height: calc(var(--u) * 80); transform: translateX(-50%); display: flex; align-items: flex-end; justify-content: center; transition: transform .5s cubic-bezier(.3,1.7,.45,1); transform-origin: 50% 100%; }
+.dome-thing > img { width: 100%; height: auto; }
+.dome-thing .photo { width: 100%; height: 100%; }
+.dome-thing .photo img { object-position: bottom; }
+.dome-thing[data-id="students"] { width: calc(var(--u) * 66); }
+.dome-thing[data-id="kids-day"] { width: calc(var(--u) * 74); }
+.dome-glass { left: 50%; bottom: calc(var(--u) * 33.5); width: calc(var(--u) * 83); height: auto; margin-left: calc(var(--u) * -41.5); transform-origin: 6% 96%; transition: transform .7s cubic-bezier(.3,1.35,.45,1); }
+
+.domes h3 { margin-top: clamp(.5rem, 2vh, 1.25rem); font-size: clamp(1.15rem, min(2.1vw, 3.8vh), 2.1rem); font-weight: 400; line-height: 1.1; }
+.domes li > p { margin-top: .35rem; font-weight: 600; font-size: clamp(.9375rem, min(1.2vw, 2.4vh), 1.125rem); line-height: 1.3; text-wrap: balance; }
+.domes li > .fine { font-weight: 400; font-size: .9375rem; }
+
+/* One dome is always being peeked under; pointing at another lifts that one instead */
+.domes li:hover .dome-glass, .domes:not(:hover) li:nth-child(2) .dome-glass { transform: translate(-8%, -9%) rotate(-15deg); }
+@media (hover: hover) {
+  .domes li:hover .dome-thing { transform: translateX(-50%) scale(1.06); }
+}
+
+/* The glass comes down over each one as the section arrives */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .served-dome { view-timeline: --dome; }
+    .dome-glass { animation: cover linear backwards; animation-timeline: --dome; animation-range: entry 35% entry 85%; }
+    .domes li:nth-child(2) .dome-glass { animation-range: entry 45% entry 95%; }
+    .domes li:nth-child(3) .dome-glass { animation-range: entry 55% entry 105%; }
+    .domes li:nth-child(4) .dome-glass { animation-range: entry 65% entry 115%; }
+  }
+}
+@keyframes cover { from { opacity: 0; transform: translateY(-40%); } 45% { opacity: 1; } }
+
+@media (max-width: 860px) and (orientation: portrait) {
+  .domes { --w: min(41vw, 25svh); grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row; gap: calc(1.25rem + var(--w) * .2) 1rem; margin-top: calc(var(--w) * .36); }
+  .asks-head { flex-direction: column; align-items: flex-start; }
+  .asks-head .button { padding-inline: 1.1rem; font-size: .9375rem; }
+  .domes h3 { font-size: clamp(1.15rem, 5vw, 2rem); }
+}
